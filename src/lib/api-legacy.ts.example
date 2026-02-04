@@ -1,0 +1,57 @@
+// LEGACY API FILE - BEING MIGRATED TO lib/api/
+// This file contains old API calls that are being gradually migrated to the new architecture
+// New code should import from 'lib/api' instead
+
+// For backwards compatibility, re-export new API
+export * from './api/index';
+export { studentEndpoints } from './api/endpoints/student';
+export { authEndpoints } from './api/endpoints/auth';
+
+// Legacy functions below - will be removed once all components are migrated
+
+const API_URL = "http://localhost:8080/api"
+const STUDENT_API_URL = "http://localhost:8080/api/student"
+const TEACHER_API_URL = "http://localhost:8080/api/teacher"
+
+// DEPRECATED: Use authEndpoints.login instead
+export async function login(email: string, password: string) {
+    const res = await fetch(`${API_URL}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+    })
+    if (!res.ok) throw new Error("Login failed")
+    return res.json()
+}
+
+// DEPRECATED: Use authEndpoints.register instead
+export async function register(email: string, password: string, role: string) {
+    const res = await fetch(`${API_URL}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, role })
+    })
+    if (!res.ok) throw new Error("Registration failed")
+    return res.json()
+}
+
+// Rest of legacy functions...
+// TODO: Migrate remaining functions to new API structure
+
+export async function fetchMyClasses(token: string) {
+    const res = await fetch(`${TEACHER_API_URL}/classes`, {
+        headers: { Authorization: `Bearer ${token}` }
+    })
+    if (!res.ok) throw new Error("Failed to fetch classes")
+    return res.json()
+}
+
+export async function fetchClassStudents(token: string, classId: string) {
+    const res = await fetch(`${TEACHER_API_URL}/students?class_id=${classId}`, {
+        headers: { Authorization: `Bearer ${token}` }
+    })
+    if (!res.ok) throw new Error("Failed to fetch students")
+    return res.json()
+}
+
+// ... (keeping rest of the file for now)

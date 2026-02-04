@@ -1,0 +1,483 @@
+
+> admin-web@0.1.0 lint
+> eslint
+
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/analytics/attendance/page.tsx
+  11:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  12:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/analytics/teachers/page.tsx
+   9:40  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  14:9   error  Error: Cannot access variable before it is declared
+
+`fetchStats` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/analytics/teachers/page.tsx:14:9
+  12 |
+  13 |     useEffect(() => {
+> 14 |         fetchStats()
+     |         ^^^^^^^^^^ `fetchStats` accessed before it is declared
+  15 |     }, [])
+  16 |
+  17 |     const fetchStats = async () => {
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/analytics/teachers/page.tsx:17:5
+  15 |     }, [])
+  16 |
+> 17 |     const fetchStats = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 18 |         setLoading(true)
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 19 |         const res = await fetch("http://localhost:8080/api/analytics/attendance?type=teacher", {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 20 |             headers: { Authorization: `Bearer ${getAuthToken()}` }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |         })
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 22 |         if (res.ok) setStats(await res.json())
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 23 |         setLoading(false)
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 24 |     }
+     | ^^^^^^ `fetchStats` is declared here
+  25 |
+  26 |     // Sort by Workload
+  27 |     const workloadSorted = [...stats].sort((a, b) => b.total_slots - a.total_slots)  react-hooks/immutability
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/assignments/page.tsx
+  4:10  warning  'getAuthToken' is defined but never used         @typescript-eslint/no-unused-vars
+  6:10  warning  'Button' is defined but never used               @typescript-eslint/no-unused-vars
+  9:12  warning  'loading' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  9:21  warning  'setLoading' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/attendance/page.tsx
+   25:44  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-explicit-any
+  158:25  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-explicit-any
+  296:9   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/attendance/page.tsx:296:9
+  294 |
+  295 |     useEffect(() => {
+> 296 |         setRole(localStorage.getItem("role"))
+      |         ^^^^^^^ Avoid calling setState() directly within an effect
+  297 |     }, [])
+  298 |
+  299 |     if (role === "STUDENT") {  react-hooks/set-state-in-effect
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/complaints/page.tsx
+  27:9  error  Error: Cannot access variable before it is declared
+
+`fetchComplaints` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/complaints/page.tsx:27:9
+  25 |     const [complaints, setComplaints] = useState<Complaint[]>([])
+  26 |     useEffect(() => {
+> 27 |         fetchComplaints()
+     |         ^^^^^^^^^^^^^^^ `fetchComplaints` accessed before it is declared
+  28 |     }, [])
+  29 |     const fetchComplaints = async () => {
+  30 |         const token = getAuthToken()
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/complaints/page.tsx:29:5
+  27 |         fetchComplaints()
+  28 |     }, [])
+> 29 |     const fetchComplaints = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 30 |         const token = getAuthToken()
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 31 |         const res = await fetch("http://localhost:8080/api/complaints/", { headers: { Authorization: `Bearer ${token}` } })
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 32 |         if (res.ok) setComplaints(await res.json())
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |     }
+     | ^^^^^^ `fetchComplaints` is declared here
+  34 |     const handleStatus = async (id: number, status: string) => {
+  35 |         const token = getAuthToken()
+  36 |         const res = await fetch(`http://localhost:8080/api/complaints/${id}`, {  react-hooks/immutability
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/compliance/page.tsx
+  29:28  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/courses/page.tsx
+   13:29  warning  'CardHeader' is defined but never used                                                                           @typescript-eslint/no-unused-vars
+   13:41  warning  'CardTitle' is defined but never used                                                                            @typescript-eslint/no-unused-vars
+   69:8   warning  React Hook useEffect has a missing dependency: 'fetchCourses'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  209:83  error    Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/departments/page.tsx
+  4:10  warning  'getAuthToken' is defined but never used         @typescript-eslint/no-unused-vars
+  6:10  warning  'Button' is defined but never used               @typescript-eslint/no-unused-vars
+  9:12  warning  'loading' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  9:21  warning  'setLoading' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/events/page.tsx
+  14:42  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-explicit-any
+  15:12  warning  'loading' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  26:9   error    Error: Cannot access variable before it is declared
+
+`fetchEvents` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/events/page.tsx:26:9
+  24 |     const [rejectRemarks, setRejectRemarks] = useState("")
+  25 |     useEffect(() => {
+> 26 |         fetchEvents()
+     |         ^^^^^^^^^^^ `fetchEvents` accessed before it is declared
+  27 |     }, [])
+  28 |     const fetchEvents = async () => {
+  29 |         setLoading(true)
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/events/page.tsx:28:5
+  26 |         fetchEvents()
+  27 |     }, [])
+> 28 |     const fetchEvents = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 29 |         setLoading(true)
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 30 |         const res = await fetch("http://localhost:8080/api/events/", {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 31 |             headers: { Authorization: `Bearer ${getAuthToken()}` }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 32 |         })
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |         if (res.ok) setEvents(await res.json())
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 34 |         setLoading(false)
+     | ^^^^^^^^^^^^^^^^^^^^^^^^
+> 35 |     }
+     | ^^^^^^ `fetchEvents` is declared here
+  36 |     const handleCreate = async () => {
+  37 |         const res = await fetch("http://localhost:8080/api/events/", {
+  38 |             method: "POST",  react-hooks/immutability
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/grievances/page.tsx
+   85:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  186:83  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/lecture/[id]/page.tsx
+  39:9  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-unused-vars')
+  63:9  error    'timer' is never reassigned. Use 'const' instead                                                      prefer-const
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/placement-admin/page.tsx
+  31:9  error  Error: Cannot access variable before it is declared
+
+`loadJobs` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/placement-admin/page.tsx:31:9
+  29 |
+  30 |     useEffect(() => {
+> 31 |         loadJobs()
+     |         ^^^^^^^^ `loadJobs` accessed before it is declared
+  32 |     }, [])
+  33 |
+  34 |     const loadJobs = () => {
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/placement-admin/page.tsx:34:5
+  32 |     }, [])
+  33 |
+> 34 |     const loadJobs = () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^
+> 35 |         const token = getAuthToken()
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 36 |         if (token) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 37 |             fetchPlacementJobs(token)
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 38 |                 .then(setJobs)
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |                 .catch(console.error)
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |                 .finally(() => setLoading(false))
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 41 |         }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 42 |     }
+     | ^^^^^^ `loadJobs` is declared here
+  43 |
+  44 |     const handleCreate = async () => {
+  45 |         const token = getAuthToken()  react-hooks/immutability
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/placements/[id]/page.tsx
+  46:25  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/profile/page.tsx
+  75:18  warning  'error' is defined but never used         @typescript-eslint/no-unused-vars
+  75:25  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/sections/page.tsx
+  4:10  warning  'getAuthToken' is defined but never used         @typescript-eslint/no-unused-vars
+  6:10  warning  'Button' is defined but never used               @typescript-eslint/no-unused-vars
+  9:12  warning  'loading' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  9:21  warning  'setLoading' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/students/page.tsx
+  15:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  16:46  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  25:56  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/subjects/page.tsx
+  73:8  warning  React Hook useEffect has a missing dependency: 'fetchSubjects'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/teacher/analytics/page.tsx
+  11:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/teacher/assignments/page.tsx
+  15:52  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  16:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  87:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/teacher/resources/page.tsx
+  15:48  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  16:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  81:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/teacher/tests/page.tsx
+  15:40  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  17:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  43:64  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  44:62  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  83:60  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx
+   15:40  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+   20:46  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+   24:54  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+   28:46  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+   29:46  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+   32:48  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+   35:9   error    Error: Cannot access variable before it is declared
+
+`fetchSlots` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:35:9
+  33 |
+  34 |     useEffect(() => {
+> 35 |         fetchSlots()
+     |         ^^^^^^^^^^ `fetchSlots` accessed before it is declared
+  36 |         fetchCourses()
+  37 |         fetchTeachers()
+  38 |     }, [])
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:47:5
+  45 |     }, [selectedSection])
+  46 |
+> 47 |     const fetchSlots = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 48 |         const res = await fetch("http://localhost:8080/api/timetable/slots", {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 49 |             headers: { Authorization: `Bearer ${getAuthToken()}` }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 50 |         })
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |         if (res.ok) setSlots(await res.json())
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |     }
+     | ^^^^^^ `fetchSlots` is declared here
+  53 |
+  54 |     const fetchCourses = async () => {
+  55 |         const res = await fetch("http://localhost:8080/api/courses/", {                                                                                                                                                                                     react-hooks/immutability
+   36:9   error    Error: Cannot access variable before it is declared
+
+`fetchCourses` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:36:9
+  34 |     useEffect(() => {
+  35 |         fetchSlots()
+> 36 |         fetchCourses()
+     |         ^^^^^^^^^^^^ `fetchCourses` accessed before it is declared
+  37 |         fetchTeachers()
+  38 |     }, [])
+  39 |
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:54:5
+  52 |     }
+  53 |
+> 54 |     const fetchCourses = async () => {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 55 |         const res = await fetch("http://localhost:8080/api/courses/", {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 56 |             headers: { Authorization: `Bearer ${getAuthToken()}` }
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 90 |         }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 |     }
+     | ^^^^^^ `fetchCourses` is declared here
+  92 |
+  93 |     const fetchSubjects = async (sectionId: string) => {
+  94 |         const section = sections.find(s => s.ID === parseInt(sectionId))                                                                                                                                                                                                                                                                                                                                            react-hooks/immutability
+   37:9   error    Error: Cannot access variable before it is declared
+
+`fetchTeachers` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:37:9
+  35 |         fetchSlots()
+  36 |         fetchCourses()
+> 37 |         fetchTeachers()
+     |         ^^^^^^^^^^^^^ `fetchTeachers` accessed before it is declared
+  38 |     }, [])
+  39 |
+  40 |     useEffect(() => {
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:105:5
+  103 |     }
+  104 |
+> 105 |     const fetchTeachers = async () => {
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 106 |         const res = await fetch("http://localhost:8080/api/users/?role=TEACHER", {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 107 |             headers: { Authorization: `Bearer ${getAuthToken()}` }
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 108 |         })
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 109 |         if (res.ok) setTeachers(await res.json())
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 110 |     }
+      | ^^^^^^ `fetchTeachers` is declared here
+  111 |
+  112 |     const fetchTimetable = async (sectionId: string) => {
+  113 |         const res = await fetch(`http://localhost:8080/api/timetable/?section_id=${sectionId}`, {                                                                                                 react-hooks/immutability
+   42:13  error    Error: Cannot access variable before it is declared
+
+`fetchSubjects` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:42:13
+  40 |     useEffect(() => {
+  41 |         if (selectedSection) {
+> 42 |             fetchSubjects(selectedSection)
+     |             ^^^^^^^^^^^^^ `fetchSubjects` accessed before it is declared
+  43 |             fetchTimetable(selectedSection)
+  44 |         }
+  45 |     }, [selectedSection])
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:93:5
+   91 |     }
+   92 |
+>  93 |     const fetchSubjects = async (sectionId: string) => {
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  94 |         const section = sections.find(s => s.ID === parseInt(sectionId))
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  95 |         if (!section) return
+      …
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 102 |         }
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 103 |     }
+      | ^^^^^^ `fetchSubjects` is declared here
+  104 |
+  105 |     const fetchTeachers = async () => {
+  106 |         const res = await fetch("http://localhost:8080/api/users/?role=TEACHER", {                                                                                                                                                                                                                                             react-hooks/immutability
+   43:13  error    Error: Cannot access variable before it is declared
+
+`fetchTimetable` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:43:13
+  41 |         if (selectedSection) {
+  42 |             fetchSubjects(selectedSection)
+> 43 |             fetchTimetable(selectedSection)
+     |             ^^^^^^^^^^^^^^ `fetchTimetable` accessed before it is declared
+  44 |         }
+  45 |     }, [selectedSection])
+  46 |
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/builder/page.tsx:112:5
+  110 |     }
+  111 |
+> 112 |     const fetchTimetable = async (sectionId: string) => {
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 113 |         const res = await fetch(`http://localhost:8080/api/timetable/?section_id=${sectionId}`, {
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 114 |             headers: { Authorization: `Bearer ${getAuthToken()}` }
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 115 |         })
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 116 |         if (res.ok) setTimetable(await res.json())
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 117 |     }
+      | ^^^^^^ `fetchTimetable` is declared here
+  118 |
+  119 |     const handleAddSlot = async () => {
+  120 |         const token = getAuthToken()  react-hooks/immutability
+   45:8   warning  React Hook useEffect has a missing dependency: 'fetchSubjects'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-hooks/exhaustive-deps
+   78:34  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  101:42  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  129:49  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+  181:48  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/timetable/page.tsx
+  109:17  warning  'cls' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/(protected)/users/page.tsx
+  72:27  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/app/login/page.tsx
+  36:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/components/sidebar.tsx
+   20:5   warning  'ChevronDown' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+   34:57  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+   35:44  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-explicit-any
+  119:13  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/components/sidebar.tsx:119:13
+  117 |         const storedRole = localStorage.getItem("role")
+  118 |         if (storedRole !== role) {
+> 119 |             setRole(storedRole)
+      |             ^^^^^^^ Avoid calling setState() directly within an effect
+  120 |         }
+  121 |     }, [role])
+  122 |  react-hooks/set-state-in-effect
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/components/student-dashboard.tsx
+  115:77  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/components/teacher-dashboard.tsx
+  63:29  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/lib/api.ts
+   20:31  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   99:62  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  122:58  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  144:62  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  292:68  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  362:22  warning  'parseError' is defined but never used    @typescript-eslint/no-unused-vars
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/lib/hooks/useAuth.ts
+  31:17  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/lib/hooks/useAuth.ts:31:17
+  29 |                 const user = JSON.parse(userStr);
+  30 |                 // Only update if we are currently loading or have no user
+> 31 |                 setState(prev => {
+     |                 ^^^^^^^^ Avoid calling setState() directly within an effect
+  32 |                     if (!prev.isLoading && prev.user) return prev;
+  33 |                     return { user, token, isLoading: false, error: null };
+  34 |                 });  react-hooks/set-state-in-effect
+
+/Users/saurabhjain/Desktop/campusconnect/admin-web/src/lib/typeGuards.ts
+  3:31  warning  'Complaint' is defined but never used             @typescript-eslint/no-unused-vars
+  3:42  warning  'PlacementJob' is defined but never used          @typescript-eslint/no-unused-vars
+  3:56  warning  'PlacementApplication' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 88 problems (62 errors, 26 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
